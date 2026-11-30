@@ -1,0 +1,45 @@
+{
+  "protocol": "crd_dot_staticK_full50k_final240_independent_t4_v2",
+  "objective": "screen quality preservation while reducing allocated VRAM versus matched D",
+  "seed": 42,
+  "variants": [
+    {
+      "name": "D_K16384",
+      "K": 16384
+    },
+    {
+      "name": "D_K4096",
+      "K": 4096
+    }
+  ],
+  "train_images": 50000,
+  "validation_images": 0,
+  "epochs": 240,
+  "minimum_allocated_reduction": 0.5,
+  "batch_size": 64,
+  "validation_batch_size": 128,
+  "workers": 2,
+  "lr": 0.05,
+  "lr_decay_stages": [
+    150,
+    180,
+    210
+  ],
+  "lr_decay_rate": 0.1,
+  "wall_seconds_per_invocation": 5400,
+  "teacher_sha256": "22aa12e2b632b19ddde155ccf2388671842ddd304824b3095e0a7fff364beb4f",
+  "research_sha256": "a982cf5ff5bdd990a0664acaf3344fc230ec431d99d529c8a27b2a6f2cfb1fce",
+  "test_set_used": false,
+  "selection": "one variant per run; final240 explicit evaluation; compare matched independent runs",
+  "teacher_exposure": "full50k training; official CIFAR100 test10k only at explicit final evaluation",
+  "output_namespace": "crd_full240/staticK_t4_v2",
+  "backup_retention": "current_and_previous_complete_generations",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "expected_gpu": "Tesla T4",
+  "quality_tolerance_pp": 0.5,
+  "hardware_note": "Separate T4 cohort starting at epoch0; no resume from L4 and no pooling raw time/memory with L4. Training recipe otherwise frozen."
+}

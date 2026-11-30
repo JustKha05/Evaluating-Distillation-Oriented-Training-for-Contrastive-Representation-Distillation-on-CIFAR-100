@@ -1,0 +1,8 @@
+# Preserve cloud torch/torchvision. Install a compatible pair separately on a fresh local environment.
+numpy>=1.24
+scipy>=1.10
+matplotlib>=3.7
+yacs==0.1.8
+tensorboardX>=2.6
+tqdm>=4.65
+PyYAML>=6.0

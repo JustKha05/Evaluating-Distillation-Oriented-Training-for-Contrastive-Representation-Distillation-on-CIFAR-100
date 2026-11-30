@@ -1,0 +1,2 @@
+# Frozen identities hash exact bytes. Do not convert source line endings.
+* -text whitespace=cr-at-eol

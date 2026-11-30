@@ -1,0 +1,95 @@
+{
+  "protocol": "cifar100_final240_audit_v3",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "common": {
+    "dataset": "CIFAR-100",
+    "train_samples": 50000,
+    "test_samples": 10000,
+    "teacher": "resnet32x4",
+    "student": "resnet8x4",
+    "epochs": 240,
+    "batch_size": 64,
+    "lr": 0.05,
+    "lr_decay_stages": [
+      150,
+      180,
+      210
+    ],
+    "lr_decay_rate": 0.1,
+    "weight_decay": 0.0005,
+    "momentum_base": 0.9,
+    "negatives": 16384,
+    "ce_weight": 1.0,
+    "crd_weight": 0.8,
+    "feature_dim": 128,
+    "memory_momentum": 0.5,
+    "temperature": 0.07,
+    "monitor": "layer3.0.conv2.weight",
+    "delta_max": 0.05,
+    "rho": 0.9,
+    "warmup_steps": 100,
+    "ramp_epochs": 20,
+    "precision": "FP32",
+    "gpus": 1,
+    "augmentation": "upstream_cifar100"
+  },
+  "variants": {
+    "adaptive": {
+      "beta": 0.9,
+      "feedback": true,
+      "optional": false,
+      "strategy": "adaptive"
+    },
+    "schedule": {
+      "beta": 0.9,
+      "feedback": false,
+      "optional": true,
+      "strategy": "schedule"
+    },
+    "adaptive_no_score_smoothing": {
+      "beta": 0.0,
+      "feedback": true,
+      "optional": true,
+      "strategy": "adaptive"
+    },
+    "dot_fixed": {
+      "beta": null,
+      "feedback": false,
+      "optional": false,
+      "strategy": "fixed"
+    },
+    "neutral_fixed": {
+      "beta": null,
+      "feedback": false,
+      "optional": false,
+      "strategy": "neutral_fixed"
+    },
+    "warmup_neutral": {
+      "beta": null,
+      "feedback": false,
+      "optional": false,
+      "strategy": "warmup_neutral"
+    }
+  },
+  "matrix": {
+    "main": [
+      "dot_fixed",
+      "adaptive"
+    ],
+    "extended": [
+      "dot_fixed",
+      "adaptive",
+      "schedule"
+    ],
+    "audit": [
+      "dot_fixed",
+      "adaptive",
+      "neutral_fixed",
+      "warmup_neutral"
+    ]
+  }
+}
